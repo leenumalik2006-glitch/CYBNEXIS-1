@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${CYBNEXIS_DATABASE_URL:jdbc:h2:mem:cybnexis;MODE=MySQL;DB_CLOSE_DELAY=-1}
+    username: ${CYBNEXIS_DATABASE_USERNAME:sa}
+    password: ${CYBNEXIS_DATABASE_PASSWORD:}
+  flyway:
+    enabled: true
+
+server:
+  port: ${CYBNEXIS_SERVICE_PORT:8080}
+  ssl:
+    enabled: false

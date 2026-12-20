@@ -1,0 +1,97 @@
+spring:
+  application:
+    name: cybnexis-central-service
+  profiles:
+    default: prod
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    validate-on-migrate: true
+    baseline-on-migrate: false
+    clean-disabled: true
+    out-of-order: false
+    placeholders:
+      deploymentId: ${cybnexis.deployment.id:local-dev}
+  datasource:
+    hikari:
+      pool-name: CybnexisCentralPool
+      maximum-pool-size: ${CYBNEXIS_DATABASE_POOL_MAX:10}
+      minimum-idle: ${CYBNEXIS_DATABASE_POOL_MIN:2}
+      connection-timeout: 5000
+      validation-timeout: 2000
+      max-lifetime: 1800000
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: 8080
+  shutdown: graceful
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+
+cybnexis:
+  deployment:
+    id: local-dev
+  collectors:
+    allowed-ipfix-ids: ${CYBNEXIS_ALLOWED_IPFIX_COLLECTOR_IDS:}
+    allowed-netflow-v9-ids: ${CYBNEXIS_ALLOWED_NETFLOW_V9_COLLECTOR_IDS:}
+    allowed-syslog-ids: ${CYBNEXIS_ALLOWED_SYSLOG_COLLECTOR_IDS:}
+  telemetry:
+    provenance:
+      policies: []
+  events:
+    batch-limit: 100
+    queue-capacity: 1000
+    worker-count: 4
+    max-attempts: 5
+    lease-seconds: 60
+    max-payload-bytes: 16384
+  detection:
+    brute-force:
+      enabled: true
+      threshold: 5
+      window-seconds: 60
+      cooldown-seconds: 60
+    port-scan:
+      enabled: true
+      threshold: 15
+      window-seconds: 30
+      cooldown-seconds: 60
+    ddos:
+      enabled: true
+      single-threshold: 100
+      global-threshold: 500
+      window-seconds: 10
+      cooldown-seconds: 60
+    sql-injection:
+      enabled: true
+      cooldown-seconds: 60
+    access-policy:
+      enabled: true
+      cooldown-seconds: 60
+  security:
+    oidc:
+      enabled: ${CYBNEXIS_OIDC_ENABLED:false}
+      issuer-uri: ${CYBNEXIS_OIDC_ISSUER_URI:}
+      jwk-set-uri: ${CYBNEXIS_OIDC_JWK_SET_URI:}
+      audience: ${CYBNEXIS_OIDC_AUDIENCE:}
+      role-claim: ${CYBNEXIS_OIDC_ROLE_CLAIM:groups}
+
+logging:
+  level:
+    root: INFO
+    com.cybnexis: INFO

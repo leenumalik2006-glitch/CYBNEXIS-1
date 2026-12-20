@@ -1,0 +1,23 @@
+# Generated build output
+/build/
+/CYBNEXIS/build/
+/CYBNEXIS/dist/
+/CYBNEXIS/**/target/
+
+# Local archives and crash logs
+/CYBNEXIS.zip
+/CYBNEXIS/docs/product.zip
+/hs_err_pid*.log
+*.log
+/CYBNEXIS/lib/*.jar
+
+# Local credentials and certificate/private-key material
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.key
+*.pem

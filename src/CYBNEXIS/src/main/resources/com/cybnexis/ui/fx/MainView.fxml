@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cybnexis.ui.fx.MainController"
+            styleClass="app-shell">
+    <left>
+        <VBox prefWidth="236.0" minWidth="220.0" styleClass="sidebar">
+            <padding>
+                <Insets top="24.0" right="14.0" bottom="18.0" left="14.0"/>
+            </padding>
+            <children>
+                <Label text="CYBNEXIS" styleClass="brand"/>
+                <Label text="SECURITY OPERATIONS" styleClass="brand-caption"/>
+                <Region prefHeight="24.0"/>
+                <Label text="WORKSPACE" styleClass="section-label"/>
+                <Button text="Overview" maxWidth="Infinity" onAction="#showDashboard" styleClass="nav-button"/>
+                <Button text="Network monitor" maxWidth="Infinity" onAction="#showNetwork" styleClass="nav-button"/>
+                <Button text="Alerts" maxWidth="Infinity" onAction="#showAlerts" styleClass="nav-button"/>
+                <Button text="Incidents" maxWidth="Infinity" onAction="#showIncidents" styleClass="nav-button"/>
+                <Button text="Threat intelligence" maxWidth="Infinity" onAction="#showThreatIntel" styleClass="nav-button"/>
+                <Button text="Forensics" maxWidth="Infinity" onAction="#showForensics" styleClass="nav-button"/>
+                <Button text="Graph analysis" maxWidth="Infinity" onAction="#showGraph" styleClass="nav-button"/>
+                <Button text="Audit log" maxWidth="Infinity" onAction="#showAudit" styleClass="nav-button"/>
+                <Button text="Reports" maxWidth="Infinity" onAction="#showReports" styleClass="nav-button"/>
+                <Label text="CAPABILITIES" styleClass="section-label"/>
+                <Button text="Blocklist" maxWidth="Infinity" onAction="#showBlocklist" styleClass="nav-button"/>
+                <Button text="Administration" maxWidth="Infinity" onAction="#showAdministration" styleClass="nav-button"/>
+                <Region VBox.vgrow="ALWAYS"/>
+                <VBox spacing="4.0" styleClass="sidebar-footer">
+                    <Label text="CENTRAL WORKSPACE" styleClass="section-label"/>
+                    <Label text="Service-backed records only" styleClass="muted-copy"/>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+    <top>
+        <VBox styleClass="top-region">
+            <padding>
+                <Insets top="16.0" right="26.0" bottom="12.0" left="26.0"/>
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="14.0">
+                    <VBox spacing="3.0">
+                        <Label text="CYBNEXIS  /  CENTRAL CONSOLE" styleClass="breadcrumb"/>
+                        <Label fx:id="workspaceTitle" text="Overview" styleClass="workspace-title"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <VBox alignment="CENTER_RIGHT" spacing="4.0">
+                        <Label fx:id="identityLabel" text="SIGN-IN REQUIRED" styleClass="identity-badge"/>
+                        <Label fx:id="roleLabel" text="ROLE  ·  UNAVAILABLE" styleClass="role-badge"/>
+                    </VBox>
+                    <Button fx:id="signInButton" text="Sign in to Central"
+                            onAction="#toggleSession" styleClass="button-primary"/>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="status-strip">
+                    <Label fx:id="backendStatus" text="BACKEND  ·  CENTRAL UNAVAILABLE"
+                           styleClass="status-label"/>
+                    <Label text="Event provenance is shown as received; UNKNOWN is never upgraded."
+                           styleClass="muted-copy"/>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <StackPane fx:id="pageHost" styleClass="workspace-host">
+            <padding>
+                <Insets top="22.0" right="26.0" bottom="24.0" left="26.0"/>
+            </padding>
+        </StackPane>
+    </center>
+</BorderPane>

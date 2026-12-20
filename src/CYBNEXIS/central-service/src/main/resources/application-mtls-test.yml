@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:${CYBNEXIS_TEST_H2_FILE};MODE=MySQL;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  flyway:
+    enabled: true
+
+server:
+  address: 127.0.0.1
+  port: ${CYBNEXIS_TEST_SERVICE_PORT:18443}
+  ssl:
+    enabled: true
+    key-store: ${CYBNEXIS_TEST_TLS_KEYSTORE}
+    key-store-password: ${CYBNEXIS_TEST_TLS_KEYSTORE_PASSWORD}
+    key-store-type: PKCS12
+    trust-store: ${CYBNEXIS_TEST_TLS_TRUSTSTORE}
+    trust-store-password: ${CYBNEXIS_TEST_TLS_TRUSTSTORE_PASSWORD}
+    trust-store-type: PKCS12
+    client-auth: need
+
+cybnexis:
+  deployment:
+    id: ${CYBNEXIS_TEST_DEPLOYMENT_ID}
+  collectors:
+    allowed-ipfix-ids: ${CYBNEXIS_TEST_COLLECTOR_ID}
+    allowed-netflow-v9-ids: ${CYBNEXIS_TEST_NETFLOW_V9_COLLECTOR_ID:}
+    allowed-syslog-ids: ${CYBNEXIS_TEST_SYSLOG_COLLECTOR_ID:}

@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: ${CYBNEXIS_DATABASE_URL}
+    username: ${CYBNEXIS_DATABASE_USERNAME}
+    password: ${CYBNEXIS_DATABASE_PASSWORD}
+  flyway:
+    enabled: true
+
+cybnexis:
+  deployment:
+    id: ${CYBNEXIS_DEPLOYMENT_ID}
+  database:
+    url: ${CYBNEXIS_DATABASE_URL:}
+    username: ${CYBNEXIS_DATABASE_USERNAME:}
+    password: ${CYBNEXIS_DATABASE_PASSWORD:}
+
+server:
+  port: ${CYBNEXIS_SERVICE_PORT:8443}
+  ssl:
+    enabled: true
+    key-store: ${CYBNEXIS_TLS_KEYSTORE}
+    key-store-password: ${CYBNEXIS_TLS_KEYSTORE_PASSWORD}
+    key-store-type: PKCS12
+    trust-store: ${CYBNEXIS_TLS_TRUSTSTORE}
+    trust-store-password: ${CYBNEXIS_TLS_TRUSTSTORE_PASSWORD}
+    trust-store-type: PKCS12
+    client-auth: need

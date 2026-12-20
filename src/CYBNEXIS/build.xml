@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="CYBNEXIS" default="run" basedir=".">
+
+    <property environment="env"/>
+    <property name="env.COMSPEC" value="cmd.exe"/>
+    <condition property="is.windows">
+        <os family="windows"/>
+    </condition>
+
+    <macrodef name="maven-goal">
+        <attribute name="goal"/>
+        <sequential>
+            <antcall target="maven-windows">
+                <param name="maven.goal" value="@{goal}"/>
+            </antcall>
+            <antcall target="maven-unix">
+                <param name="maven.goal" value="@{goal}"/>
+            </antcall>
+        </sequential>
+    </macrodef>
+
+    <target name="maven-windows" if="is.windows">
+        <exec executable="${env.COMSPEC}" dir="${basedir}" failonerror="true">
+            <arg value="/d"/>
+            <arg value="/s"/>
+            <arg value="/c"/>
+            <arg value="mvn ${maven.goal}"/>
+        </exec>
+    </target>
+
+    <target name="maven-unix" unless="is.windows">
+        <exec executable="mvn" dir="${basedir}" failonerror="true">
+            <arg value="${maven.goal}"/>
+        </exec>
+    </target>
+
+    <target name="compile" description="Compile the JavaFX desktop">
+        <maven-goal goal="compile"/>
+    </target>
+
+    <target name="test" description="Run desktop regression tests">
+        <maven-goal goal="test"/>
+    </target>
+
+    <target name="jar" description="Package the desktop with Maven">
+        <maven-goal goal="package"/>
+    </target>
+
+    <target name="run" description="Run the JavaFX desktop">
+        <maven-goal goal="javafx:run"/>
+    </target>
+
+    <target name="clean" description="Remove Maven build output only">
+        <maven-goal goal="clean"/>
+    </target>
+
+</project>
